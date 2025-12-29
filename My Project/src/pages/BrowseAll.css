@@ -1,0 +1,120 @@
+/* Category Filter Bar */
+.category-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 20px 0;
+  gap: 10px;
+}
+
+.category-btn {
+  padding: 8px 20px;
+  border: 1px solid #ff0000;
+  background-color: #fff;
+  color: #ff0000;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.category-btn:hover {
+  background-color: #ff5722;
+  color: #fff;
+}
+
+.category-btn.active {
+  background-color: #ff0000;
+  color: #fff;
+}
+
+/* Existing styles for cards and container */
+.browse-all {
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+  background-color:#FFFDD0;
+  min-height: 100vh;
+}
+
+.all-menu-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+  justify-items: center;
+}
+
+.menu-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.menu-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.menu-card h3 {
+  margin: 10px 0 5px 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.menu-card p {
+  margin: 0 10px 10px 10px;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.menu-card h4 {
+  margin: 5px 0 10px 0;
+  color: #e53935;
+  font-weight: 600;
+}
+
+.buy-btn {
+  margin-bottom: 15px;
+  padding: 10px 20px;
+  background-color: #ff0000;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.buy-btn:hover {
+  background-color: #e64a19;
+  transform: scale(1.05);
+}
+
+@media (max-width: 500px) {
+  .menu-card p {
+    font-size: 0.9rem;
+  }
+
+  .menu-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .buy-btn {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+}

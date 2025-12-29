@@ -1,0 +1,112 @@
+/* Admin.css */
+
+/* Global Styles for the Admin Component */
+.admin-container {
+    padding: 20px;
+    background-color: #f4f7f9; /* Light background for the whole page */
+    min-height: 100vh;
+    font-family: 'Arial', sans-serif;
+}
+
+.admin-container h1 {
+    color: #333;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+/* Main Content Layout - Using CSS Grid for a clean layout */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Admin Detail on left, Data Panels on right */
+    grid-gap: 20px;
+}
+
+/* Panel Styling (used by admindetail, users, orders) */
+.panel {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+}
+
+/* Specific Admin Detail Panel Styling */
+.admindetail {
+    text-align: center;
+    grid-column: 1 / 2; /* Take the first column */
+    height: fit-content; /* Only take the space it needs */
+}
+
+.admin-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* Makes the image circular */
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 4px solid #4a90e2; /* Highlight border */
+}
+
+.admindetail h3 {
+    margin: 5px 0;
+    color: #333;
+}
+
+.admindetail h5 {
+    margin: 0 0 15px 0;
+    color: #888;
+    font-weight: normal;
+}
+
+/* Data Table Panel Styling */
+.users, .orders {
+    grid-column: 2 / 3; /* Take the second column */
+    margin-bottom: 20px;
+}
+
+.users h2, .orders h2 {
+    color: #4a90e2;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+/* Table styles */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.data-table th, .data-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.data-table th {
+    background-color: #f8f8f8;
+    color: #555;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.data-table tr:hover {
+    background-color: #f0faff; /* Light blue hover effect */
+}
+
+/* Status Badges for Orders */
+.status-shipped {
+    color: #1abc9c; /* Green */
+    font-weight: bold;
+}
+
+.status-processing {
+    color: #f39c12; /* Orange */
+    font-weight: bold;
+}
+
+.status-delivered {
+    color: #2ecc71; /* Darker Green */
+    font-weight: bold;
+}

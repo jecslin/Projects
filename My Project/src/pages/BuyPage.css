@@ -1,0 +1,154 @@
+/* FULLSCREEN BACKGROUND (NO SCROLL) */
+.full {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;                    /* prevents scrolling */
+  background-image: url("/src/assets/images/buybg.jpg");
+  background-size: cover;              /* perfect full fit */
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* MAIN GLASS CONTAINER */
+.buy-container {
+  width: 90%;
+  max-width: 950px;
+  height: auto;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.25);
+
+  overflow: hidden;                     /* avoid container overflow */
+}
+
+/* PRODUCT CARD */
+.product-box {
+  flex: 1;
+  min-width: 300px;
+
+  background: rgba(255, 255, 255, 0.3);
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.product-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.product-name {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.product-price,
+.total-price {
+  font-size: 18px;
+  margin: 5px 0;
+}
+
+/* FORM CARD */
+.form-box {
+  flex: 1;
+  min-width: 300px;
+
+  background: rgba(255, 255, 255, 0.3);
+  padding: 20px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* LABEL STYLE */
+.form-box label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* TEXT INPUTS + TEXTAREA */
+.form-box input,
+.form-box textarea {
+  width: 90%;
+  padding: 12px;
+  font-size: 15px;
+
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 10px;
+  outline: none;
+}
+
+.form-box input:focus,
+.form-box textarea:focus {
+  border-color: #ff4500;
+  box-shadow: 0px 0px 4px rgba(255, 69, 0, 0.6);
+}
+
+.form-box textarea {
+  min-height: 100px;
+  resize: none;
+}
+
+/* BUTTON */
+.payment-btn {
+  margin-top: 5px;
+  padding: 14px;
+  background: #ff4500;
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.payment-btn:hover {
+  background: #d63b00;
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVENESS (NO SCROLL ON MOBILE TOO) */
+@media (max-width: 768px) {
+  .buy-container {
+    flex-direction: column;
+    gap: 20px;
+    padding: 25px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto; /* allow inside scroll only if needed */
+  }
+
+  .full {
+    align-items: flex-start;
+    padding-top: 30px;
+    overflow: hidden; /* still no page scroll */
+  }
+
+  .product-img {
+    height: 200px;
+  }
+}

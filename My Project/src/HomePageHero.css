@@ -1,0 +1,337 @@
+/* ==============================
+   Container & Background
+   ============================== */
+
+.hero-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #ff8800;
+    font-family: "Poppins", sans-serif;
+}
+
+.background-food-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 55%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+    opacity: 0.9;
+}
+
+
+
+
+/* Dark overlay (optional) */
+
+.background-food-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+
+
+/* ==============================
+   Header
+   ============================== */
+
+.header {
+    position: relative;
+    z-index: 10;
+    padding: 25px 60px;
+    display: flex;
+    gap:80px;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-left: -20px;
+    font-family: Cursive;
+    
+}
+.Logo{
+    height:90px;
+    width:90px;
+    margin-left: -50px;
+    
+    
+    
+}
+
+.nav-menu1 {
+  display: flex;
+  gap: 70px; /* space between links */
+  background: rgba(255, 255, 255, 0.2); /* semi-transparent */
+  backdrop-filter: blur(10px); /* blur effect */
+  -webkit-backdrop-filter: blur(10px); /* Safari support */
+  border-radius: 20px;
+  padding: 10px 25px; /* spacing inside */
+  height: 30px;
+  width: 450px; /* allow it to adjust to content */
+  margin-left: 200px;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.1); /* subtle shadow */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* optional border for glass effect */
+  transition: 0.3s ease;
+}
+
+.nav-menu1 a {
+  font-size: 16px;
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+  padding: 8px 15px;
+  margin-left: 20px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.nav-menu1 a:hover {
+  color: #ffffff;
+  
+}
+
+
+
+
+.signup{
+padding: 10px 25px;
+    border-radius: 30px;
+    background: #f68419;
+    color: #000000;
+    border: none;
+    margin-left: 90px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.signup:hover{
+    background: #ff0000;
+    color:#fff;
+}
+
+.login-btn1 {
+    padding: 10px 25px;
+    border-radius: 30px;
+    background: #f68419;
+    color: #000000;
+    margin-left: 35px;
+    margin-right: -15px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #ff0000;
+    color:#fff;
+}
+
+
+/*Social Icons
+   ============================== */
+
+.social-icons {
+    position: absolute;
+    top: 50%;
+    left: 40px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 10;
+}
+
+.social-icons a {
+    font-size: 22px;
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: #ff0000;
+}
+
+
+/* ==============================
+   Main White Card Section
+   ============================== */
+
+.content-wrapper {
+    position: relative;
+    padding: 120px 60px;
+    padding-left: 140px;
+    z-index: 5;
+}
+
+.white-card {
+    background: #ffb300;
+    width: 65%;
+    min-height: 500px;
+    padding: 60px;
+    border-radius: 180px 0 0 180px;
+    box-shadow: 0px 5px 30px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    margin-top: -130px;
+}
+
+.hero-content {
+    max-width: 720px;
+    margin-top: -200px;
+}
+
+.hero-content h1 {
+    font-size: 55px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    
+}
+
+.body-text {
+    margin-top: 20px;
+    color: #4f0b0b;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.cta-button {
+    margin-top: 28px;
+    padding: 12px 35px;
+    font-size: 18px;
+    color: #fff;
+    background: #ff6600;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+.category-section-container {
+    position: absolute;
+    bottom: 0; /* Example: stick it to the bottom of the hero section */
+    left: 50%;
+    transform: translateX(-50%); /* Center horizontally */
+    z-index: 4; /* Ensure it floats above the background and card */
+    /* ... rest of the styles ... */
+
+    h2{
+        margin-left: -50px;
+        color:white;
+        margin-top: -50px;
+    }
+}
+
+.cta-button:hover {
+    background: #ff0000;
+    
+}
+.br-btn{
+    margin-top: 28px;
+    padding: 12px 35px;
+    font-size: 18px;
+    color: #fff;
+    background: #ff6600;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-left: 30px;
+}
+.br-btn:hover {
+    background: #ff0000;
+    
+}
+
+/* --- Component Container --- */
+
+
+
+
+
+/* --- Layout for the Categories Row --- */
+
+
+
+
+/* ==============================
+   Dish Image Section
+   ============================== */
+
+.dish-image-wrapper {
+    position: absolute;
+    right: -120px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+}
+
+.dish-image {
+    width: 350px;
+    height: auto;
+    filter: drop-shadow(0px 8px 18px rgba(0,0,0,0.2));
+}
+
+
+
+
+/* ==============================
+   Responsive
+   ============================== */
+
+/*@media (max-width: 1100px) {
+    .white-card {
+        width: 80%;
+    }
+}
+
+@media (max-width: 900px) {
+    .background-food-image {
+        width: 100%;
+        opacity: 0.3;
+    }
+
+    .white-card {
+        flex-direction: column;
+        border-radius: 40px;
+        padding: 40px;
+    }
+
+    .dish-image-wrapper {
+        position: relative;
+        right: 0;
+        transform: none;
+        margin-top: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .social-icons {
+        display: none;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .content-wrapper {
+        padding: 40px 20px;
+    }
+}

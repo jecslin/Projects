@@ -1,0 +1,121 @@
+.menu-containerc {
+  position: relative;
+  padding: 40px;
+  color: white;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  background-image: url("/src/assets/images/chinesebg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.menu-containerc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5); /* dark overlay */
+  backdrop-filter: blur(3px);     /* optional soft blur */
+  z-index: -1;
+}
+
+
+.menu-titlec {
+  font-size: 50px;
+  color: #e81818;
+  font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+}
+
+/* STACKED LIST */
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* WIDE CARD DEFAULT (image left, text right) */
+.menu-card-widec {
+  display: flex;
+  align-items: center;
+  background: #1b1b1b;
+  border-radius: 20px;
+  padding: 20px;
+  gap: 20px;
+  width: 50%;
+  box-shadow: 0 0 25px rgba(248, 33, 33, 0.434);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ➤ ALTERNATE LAYOUT: even cards become right-aligned (image right, text left) */
+.menu-card-widec:nth-child(even) {
+  margin-left: auto; /* pushes card to right */
+  flex-direction: row-reverse;
+}
+
+/* Odd cards aligned left */
+.menu-card-widec:nth-child(odd) {
+  margin-right: auto;
+}
+
+.menu-card-widec:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.81);
+  cursor: pointer;
+}
+
+/* IMAGE */
+.menu-img-wide {
+  width: 180px;
+  height: 180px;
+  object-fit:cover;
+  
+  border-radius: 30px;
+  transition: transform 0.3s ease;
+}
+
+.menu-card-wide:hover .menu-img-wide {
+  transform: scale(1.1);
+}
+
+/* TEXT AREA */
+.menu-info {
+  flex: 1;
+  text-align: left;
+}
+
+.menu-name {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.menu-price {
+  background: #ff8a00;
+  color: black;
+  font-weight: bold;
+  width: 140px;
+  text-align: center;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+/* BUTTON */
+.buy-btn {
+  background: #ff8a00;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.25s ease;
+}
+
+.buy-btn:hover {
+  background: #ffa733;
+  transform: scale(1.07);
+  box-shadow: 0 0 10px rgba(255, 163, 51, 0.7);
+}

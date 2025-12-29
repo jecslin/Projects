@@ -1,0 +1,143 @@
+/* ======================
+   Container
+====================== */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* full viewport height */
+  background: #1e1e2f; /* dark neutral background */
+  font-family: 'Poppins', sans-serif;
+  padding: 20px;
+}
+
+/* ======================
+   Glass Card
+====================== */
+.login-form {
+  position: relative;
+  background: rgba(255, 255, 255, 0.1); /* semi-transparent glass */
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px); /* Safari support */
+  border-radius: 16px;
+  padding: 40px;
+  width: 400px;
+  max-width: 100%;
+  align-content: center;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: transform 0.3s ease;
+}
+
+.login-form:hover {
+  transform: translateY(-3px);
+}
+
+/* ======================
+   Heading
+====================== */
+.login-form h2 {
+  font-size: 26px;
+  margin-bottom: 25px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ======================
+   Input Fields
+====================== */
+.login-form input {
+  width: 350px;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.login-form input::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+.login-form input:focus {
+  background: rgba(255,255,255,0.25);
+  box-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+/* ======================
+   Password Toggle
+====================== */
+.password-wrapper {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.toggle-password:hover {
+  color: #00ffff;
+}
+
+/* ======================
+   Login Button
+====================== */
+.login-btn {
+  width: 100px;
+  margin-left: -50px;
+  padding: 12px 0;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+/* ======================
+   Error Text
+====================== */
+.error-text {
+  color: #ff4d6d;
+  margin-bottom: 15px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* ======================
+   Responsive
+====================== */
+@media (max-width: 400px) {
+  .login-form {
+    width: 90%;
+    padding: 30px 20px;
+  }
+
+  .login-form h2 {
+    font-size: 22px;
+  }
+
+  .login-btn {
+    font-size: 14px;
+  }
+}
