@@ -10,6 +10,7 @@ function Admin() {
 
   const [users, setUsers] = useState([]);
   const [orders, setOrders] = useState([]);
+  const [transactions, setTransactions] = useState([]);
 
   useEffect(() => {
     // Fetch all users
@@ -27,6 +28,14 @@ function Admin() {
         if (data.success) setOrders(data.orders);
       })
       .catch((err) => console.error("Error fetching orders:", err));
+
+    // Fetch all transactions
+    fetch("http://localhost:8070/api/admin/transactions")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success) setTransactions(data.transactions);
+      })
+      .catch((err) => console.error("Error fetching transactions:", err));
   }, []);
 
   return (
@@ -88,7 +97,6 @@ function Admin() {
             </thead>
             <tbody>
               {orders.map((order) => {
-                // Safely convert total_amount to number
                 const totalAmount = parseFloat(order.total_amount);
                 return (
                   <tr key={order.order_id}>
@@ -97,9 +105,7 @@ function Admin() {
                     <td>{order.order_name}</td>
                     <td>
                       Rs{" "}
-                      {!isNaN(totalAmount)
-                        ? totalAmount.toFixed(2)
-                        : "0.00"}
+                      {!isNaN(totalAmount) ? totalAmount.toFixed(2) : "0.00"}
                     </td>
                     <td className={`status-${order.status?.toLowerCase()}`}>
                       {order.status}
@@ -115,9 +121,45 @@ function Admin() {
             </tbody>
           </table>
         </div>
-        <div className="foods">
-          
+
+        {/* Transactions Table */}
+        <div className="transactions panel">
+          <h2>💳 Transactions Overview ({transactions.length})</h2>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Transaction ID</th>
+                <th>User ID</th>
+                <th>Username</th>
+                <th>Product Name</th>
+                <th>Total Amount</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {transactions.map((tx) => {
+                const amount = parseFloat(tx.total_amount);
+                return (
+                  <tr key={tx.transaction_id}>
+                    <td>#{tx.transaction_id}</td>
+                    <td>{tx.user_id}</td>
+                    <td>{tx.username || "Unknown"}</td>
+                    <td>{tx.product_name || "Unknown"}</td>
+                    <td>
+                      Rs { !isNaN(amount) ? amount.toFixed(2) : "0.00" }
+                    </td>
+                    <td>
+                      {tx.created_at
+                        ? new Date(tx.created_at).toLocaleDateString()
+                        : "-"}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
+
       </div>
     </div>
   );

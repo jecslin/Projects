@@ -103,19 +103,43 @@
 }
 
 /* BUTTON */
-.buy-btn {
+/* Buy & Cart buttons */
+.buy-btn1{
+  flex: 1; /* equal width */
   background: #ff8a00;
   border: none;
-  padding: 12px 25px;
+  padding: 12px 0;
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  color: rgb(0, 0, 0);
+  font-size: 16px;
+  transition: all 0.25s ease;
+  text-align: center;
+}
+.cart-btn1 {
+  flex: 1; /* equal width */
+  background: #000000;
+  border-color:#ff8a00;
+  color: #ff8a00;
+  padding: 12px 0;
   border-radius: 50px;
   font-weight: bold;
   cursor: pointer;
   font-size: 16px;
   transition: all 0.25s ease;
+  text-align: center;
 }
 
-.buy-btn:hover {
+/* Hover effect for both buttons */
+.buy-btn1:hover{
   background: #ffa733;
+  transform: scale(1.07);
+  box-shadow: 0 0 10px rgba(255, 163, 51, 0.7);
+}
+.cart-btn1:hover {
+  background: #ffa733;
+  color: black;
   transform: scale(1.07);
   box-shadow: 0 0 10px rgba(255, 163, 51, 0.7);
 }

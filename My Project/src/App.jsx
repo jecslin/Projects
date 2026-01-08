@@ -17,10 +17,14 @@ import BrowseAll from "./pages/BrowseAll";
 import HomePage from "./Homepage";
 import Adminlogin from "./pages/Adminlogin";
 import UserOrders from "./pages/UserOrders";
+import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import Navbar from "./pages/Navbar";
 
 function App() {
   return (
     <AuthProvider>
+      
       <Routes>
         <Route path="/" element={<HomePageHero/>} />
 
@@ -38,7 +42,9 @@ function App() {
         <Route path="/user" element={<UserInfo/>}/>
         <Route path="/browse" element={<BrowseAll/>}/>
         <Route path="/home" element={<HomePage/>}/>
+        <Route path="/checkout" element={<Checkout/>}/>
         <Route path="/admin" element={<Admin />} />
+        <Route path="/cart" element={<Cart />} />
         <Route path="/order" element={<UserOrders/>}/>
         <Route path="/AdminL" element={<Adminlogin/>}/>
       </Routes>

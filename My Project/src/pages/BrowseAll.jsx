@@ -1,10 +1,10 @@
 // src/pages/BrowseAll.jsx
-import React, { useState } from "react"; // NOTE: Removed 'useContext'
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom"; 
-import { useAuth } from "../context/AuthContext.jsx"; // <-- Using your custom hook
+import { useAuth } from "../context/AuthContext.jsx"; 
 import "./BrowseAll.css";
 
-// --- Menu Imports (Assuming these paths are correct) ---
+// --- Menu Imports ---
 import { japaneseMenu } from "../japanese/Japanese";
 import { indianMenu } from "../indian/Indian";
 import { koreanMenu } from "../Korean/Korean";
@@ -27,22 +27,53 @@ const categories = [
 
 export default function BrowseAll() {
     const [selectedCategory, setSelectedCategory] = useState(categories[0]);
-    
-    // Initialize the navigation function
-    const navigate = useNavigate(); 
-    
-    // Access user state from the AuthContext using your custom hook
+    const navigate = useNavigate();
     const { user } = useAuth(); 
 
-    // Define the handler inside the component so it can use 'navigate' and 'user'
+    const API_BASE = "http://localhost:8070/api/cart"; // Backend cart endpoint
+
+    // Buy Now
     const handleBuy = (product) => {
-    // If user is NOT logged in → go to SIGNUP instead of login
-    if (!user) {
-        navigate("/login");
-    } else {
-        navigate("/buy", { state: product });
-    }
-};
+        if (!user) {
+            navigate("/login");
+        } else {
+            navigate("/buy", { state: product });
+        }
+    };
+
+    // Add to Cart
+    const handleAddToCart = async (product) => {
+        if (!user) {
+            navigate("/login");
+            return;
+        }
+
+        try {
+            const res = await fetch(`${API_BASE}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    user_id: user.id,
+                    product_id: product.id,
+                    product_name: product.name,
+                    product_image: product.image,
+                    price: product.price,
+                    quantity: 1
+                }),
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+                alert("Item added to cart 🛒");
+            } else {
+                alert("Failed to add to cart: " + data.message);
+            }
+        } catch (err) {
+            console.error("Error adding to cart:", err);
+            alert("Something went wrong. Please try again.");
+        }
+    };
 
     return (
         <div className="browse-all">
@@ -68,8 +99,12 @@ export default function BrowseAll() {
                         <img src={item.image} alt={item.name} className="menu-img" />
                         <h3>{item.name}</h3>
                         <p>{item.description}</p>
-                        <h4>₹{item.price}</h4>
-                        <button className="buy-btn" onClick={() => handleBuy(item)}>Buy Now</button>
+                        <h4>₹{item.price.toFixed(2)}</h4>
+
+                        <div className="menu-actions">
+                            <button className="buy-btnb" onClick={() => handleBuy(item)}>Buy Now</button>
+                            <button className="cart-btnb" onClick={() => handleAddToCart(item)}>Add to Cart</button>
+                        </div>
                     </div>
                 ))}
             </div>

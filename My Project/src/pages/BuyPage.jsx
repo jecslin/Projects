@@ -1,11 +1,12 @@
 // src/pages/BuyPage.jsx
 import React, { useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import "./BuyPage.css";
 
 export default function BuyPage() {
     const location = useLocation();
+    const navigate = useNavigate();
     const { user } = useAuth();
     const currentUserId = user?.id;
 
@@ -13,6 +14,7 @@ export default function BuyPage() {
 
     const [quantity, setQuantity] = useState(1);
     const [address, setAddress] = useState("");
+    const [loading, setLoading] = useState(false);
 
     if (!product) {
         return <h2>No product found. Please select an item from the menu.</h2>;
@@ -22,7 +24,7 @@ export default function BuyPage() {
 
     const handlePayment = async () => {
         if (!currentUserId) {
-            alert("Error: User must be logged in to place an order.");
+            alert("Error: You must be logged in to place an order.");
             return;
         }
 
@@ -31,37 +33,71 @@ export default function BuyPage() {
             return;
         }
 
-        const orderData = {
-            user_id: currentUserId,
-            order_name: product.name,         // ✅ product name
-            product_image: product.image,     // ✅ image URL
-            total_amount: parseFloat(total),
-            shipping_address: address.trim()
-        };
+        setLoading(true);
 
         try {
-            const response = await fetch("http://localhost:8070/api/orders/create", {
+            // 1️⃣ Prepare order data
+            const orderData = {
+                user_id: currentUserId,
+                order_name: product.name,
+                product_image: product.image,
+                total_amount: parseFloat(total),
+                shipping_address: address.trim()
+            };
+
+            // Create order
+            const orderResponse = await fetch("http://localhost:8070/api/orders/create", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(orderData),
             });
 
-            const result = await response.json();
+            const orderResult = await orderResponse.json();
 
-            if (!response.ok || result.success === false) {
-                throw new Error(result.message || "Failed to place order.");
+            if (!orderResponse.ok || orderResult.success === false) {
+                throw new Error(orderResult.message || "Failed to place order.");
+            }
+
+            // 2️⃣ Prepare transaction data
+            const transactionData = {
+                user_id: currentUserId,
+                username: user?.Username || "Unknown", // fallback in case username is missing
+                product_name: product.name,
+                total_amount: parseFloat(total)
+            };
+
+            console.log("Sending Transaction Data:", transactionData); // debug
+
+            // Create transaction
+            const transactionResponse = await fetch("http://localhost:8070/api/transactions/create", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(transactionData),
+            });
+
+            const transactionResult = await transactionResponse.json();
+
+            if (!transactionResponse.ok || transactionResult.success === false) {
+                throw new Error(transactionResult.message || "Failed to record transaction.");
             }
 
             alert(
-                `Order Confirmed! (Order ID: ${result.orderId})\n\n` +
+                `✅ Order Confirmed!\n\n` +
+                `Order ID: ${orderResult.orderId}\n` +
                 `Item: ${product.name}\n` +
+                `Quantity: ${quantity}\n` +
                 `Total: ₹${total}\n` +
                 `Delivering to: ${address.trim()}`
             );
 
+            // Redirect to order history page
+            navigate("/order");
+
         } catch (error) {
-            console.error("Order placement failed:", error);
+            console.error("Order/Transaction failed:", error);
             alert(`Payment/Order failed! Error: ${error.message}`);
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -86,13 +122,17 @@ export default function BuyPage() {
 
                     <label>Delivery Address</label>
                     <textarea
-                        placeholder="Enter your Address"
+                        placeholder="Enter your address"
                         value={address}
                         onChange={(e) => setAddress(e.target.value)}
                     />
 
-                    <button className="payment-btn" onClick={handlePayment}>
-                        Proceed to Payment
+                    <button
+                        className="payment-btn"
+                        onClick={handlePayment}
+                        disabled={loading}
+                    >
+                        {loading ? "Processing..." : "Proceed to Payment"}
                     </button>
                 </div>
             </div>

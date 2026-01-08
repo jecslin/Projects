@@ -1,5 +1,5 @@
 .menu-container2 {
-   position: relative;
+  position: relative;
   padding: 40px;
   color: white;
   text-align: center;
@@ -12,14 +12,10 @@
   overflow: hidden;
 }
 
+/* TITLE */
 .menu-title {
   font-size: 50px;
   color: #ff4d00;
-}
-
-.menu-subtitle {
-  font-size: 40px;
-  font-style: italic;
   margin-bottom: 40px;
 }
 
@@ -30,7 +26,7 @@
   gap: 25px;
 }
 
-/* WIDE CARD DEFAULT (image left, text right) */
+/* WIDE CARD */
 .menu-card-wide {
   display: flex;
   align-items: center;
@@ -43,13 +39,12 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* ➤ ALTERNATE LAYOUT: even cards become right-aligned (image right, text left) */
+/* ALTERNATE ALIGNMENT */
 .menu-card-wide:nth-child(even) {
-  margin-left: auto; /* pushes card to right */
+  margin-left: auto;
   flex-direction: row-reverse;
 }
 
-/* Odd cards aligned left */
 .menu-card-wide:nth-child(odd) {
   margin-right: auto;
 }
@@ -64,8 +59,7 @@
 .menu-img-wide {
   width: 180px;
   height: 180px;
-  object-fit:cover;
-  
+  object-fit: cover;
   border-radius: 30px;
   transition: transform 0.3s ease;
 }
@@ -85,6 +79,13 @@
   margin-bottom: 10px;
 }
 
+.menudescription {
+  font-size: 14px;
+  opacity: 0.85;
+  margin-bottom: 12px;
+}
+
+/* PRICE */
 .menu-price {
   background: #ff8a00;
   color: black;
@@ -93,10 +94,17 @@
   text-align: center;
   border-radius: 10px;
   padding: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 15px;
 }
 
-/* BUTTON */
+/* BUTTON WRAPPER */
+.menu-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+/* BUY NOW BUTTON */
 .buy-btn {
   background: #ff8a00;
   border: none;
@@ -112,4 +120,51 @@
   background: #ffa733;
   transform: scale(1.07);
   box-shadow: 0 0 10px rgba(255, 163, 51, 0.7);
+}
+
+/* ADD TO CART BUTTON */
+.cart-btn {
+  background: transparent;
+  border: 2px solid #ff8a00;
+  color: #ff8a00;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+  transition: all 0.25s ease;
+}
+
+.cart-btn:hover {
+  background: #ff8a00;
+  color: black;
+  transform: scale(1.07);
+  box-shadow: 0 0 10px rgba(255, 138, 0, 0.7);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1024px) {
+  .menu-card-wide {
+    width: 70%;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-card-wide {
+    width: 100%;
+    flex-direction: column !important;
+    text-align: center;
+  }
+
+  .menu-info {
+    text-align: center;
+  }
+
+  .menu-actions {
+    justify-content: center;
+  }
+
+  .menu-price {
+    margin: 0 auto 15px;
+  }
 }

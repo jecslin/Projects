@@ -1,0 +1,34 @@
+.nav-menu {
+  display: flex;
+  gap: 15px; /* space between links */
+  background: rgba(255, 255, 255, 0.2); /* semi-transparent */
+  backdrop-filter: blur(10px); /* blur effect */
+  -webkit-backdrop-filter: blur(10px); /* Safari support */
+  border-radius: 20px;
+  padding: 10px 25px; /* spacing inside */
+  height: 30px;
+  width: 450px; /* allow it to adjust to content */
+  margin-left: 200px;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.1); /* subtle shadow */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* optional border for glass effect */
+  transition: 0.3s ease;
+    
+}
+
+.nav-menu a {
+    font-size: 16px;
+    text-decoration: none;
+    padding: 10px;
+    color: #000000;
+    font-weight: 500;
+    transition: 0.3s;
+    align-self: center;
+    margin-left: 20px;
+
+    
+}
+
+.nav-menu a:hover
+ {
+    color: #ff0000;
+}

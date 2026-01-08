@@ -29,9 +29,8 @@ const HomePage = () => {
           <img className="Logo" src={logo} alt="Logo" />
 
           <nav className="nav-menu">
-            <Link to="/">Home</Link>
-
-            
+            <Link to="/home">Home</Link>
+            <Link to="/cart">Cart</Link>
             <Link to="/browse">Foods</Link>
             <Link to="/order">Order</Link>
             <Link to="/user">User</Link>
